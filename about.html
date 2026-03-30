@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Stackly</title>
+   <link rel="stylesheet" href="style.css">
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9, #a5d6a7);
+            color: #000000;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            animation: gradientShift 15s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(76, 175, 80, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 5%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            cursor: pointer;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffffff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(76, 175, 80, 0.98);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            list-style: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.7rem 1.2rem;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-menu a::after {
+            display: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding-left: 1.5rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: #ffffff !important;
+            cursor: pointer;
+            z-index: 2001;
+            padding: 0;
+            margin-right: 15px;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background-color: white;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+
+
+        /* Section Styles */
+        section {
+            width: 100%;
+            min-height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 5% 5rem;
+        }
+
+        .section-content {
+            max-width: 1400px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #000000;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #333333;
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Animated Container */
+        .animated-container {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            animation: floatContainer 6s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes floatContainer {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animated-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: #4caf50;
+        }
+
+        /* Slow Zoom In Animation */
+        .zoom-container {
+            animation: slowZoomIn 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoomIn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.02); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            color: #4caf50;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .scroll-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4caf50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover .scroll-arrow {
+            background: rgba(76, 175, 80, 0.4);
+            transform: scale(1.1);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Section 1: Hero About */
+        .hero-about {
+            background: linear-gradient(135deg, rgba(200, 230, 201, 0.8), rgba(165, 214, 167, 0.8));
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: #4caf50;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #333333;
+            margin-bottom: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #4caf50;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #333333;
+            font-size: 1.1rem;
+        }
+
+        /* Section 2: Our Story */
+        .story-section {
+            background: linear-gradient(135deg, rgba(232, 245, 233, 0.8), rgba(200, 230, 201, 0.8));
+        }
+
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .story-image-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+            animation: slowZoomIn 10s ease-in-out infinite alternate;
+        }
+
+        .story-image-wrapper:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.3);
+        }
+
+        .story-image-wrapper:nth-child(1) {
+            grid-column: 1 / 3;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .story-image-wrapper:hover .story-image {
+            transform: scale(1.1);
+        }
+
+        .story-text h3 {
+            font-size: 2.5rem;
+            color: #4caf50;
+            margin-bottom: 2rem;
+        }
+
+        .story-text p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #333333;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(76, 175, 80, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+        }
+
+        .highlight-text h4 {
+            color: #000000;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-text p {
+            color: #333333;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Section 3: Mission & Values */
+        .mission-section {
+            background: linear-gradient(135deg, rgba(200, 230, 201, 0.8), rgba(165, 214, 167, 0.8));
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .mission-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            text-align: center;
+            animation: slowZoomIn 12s ease-in-out infinite alternate;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            border-color: #4caf50;
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.3);
+        }
+
+        .mission-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-card h3 {
+            font-size: 2rem;
+            color: #4caf50;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-card p {
+            color: #333333;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Section 4: Meet Our Team */
+        .team-section {
+            background: linear-gradient(135deg, rgba(232, 245, 233, 0.8), rgba(200, 230, 201, 0.8));
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: slowZoomIn 14s ease-in-out infinite alternate;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            border-color: #4caf50;
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.3);
+        }
+
+        .team-image-wrapper {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-image {
+            transform: scale(1.1);
+        }
+
+        .team-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+        }
+
+        .team-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.8rem;
+            color: #000000;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: #4caf50;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: #333333;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-contact {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-icon:hover {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4caf50;
+            transform: translateY(-5px);
+        }
+
+        /* Section 5: Achievements & Gallery */
+        .achievements-section {
+            background: linear-gradient(135deg, rgba(232, 245, 233, 0.8), rgba(200, 230, 201, 0.8));
+        }
+
+        .achievements-content {
+            margin-top: 3rem;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: slowZoomIn 16s ease-in-out infinite alternate;
+        }
+
+        .achievement-card:hover {
+            transform: scale(1.05);
+            border-color: #4caf50;
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.3);
+        }
+
+        .achievement-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .achievement-title {
+            font-size: 1.5rem;
+            color: #4caf50;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-description {
+            color: #333333;
+            line-height: 1.7;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slowZoomIn 18s ease-in-out infinite alternate;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.4);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-description {
+            color: #a5d6a7;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Button */
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4caf50, #388e3c);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(76, 175, 80, 0.95);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #e0e0e0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #ffffff;
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 5px 15px rgba(255, 255, 255, 0.3));
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 60%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 0px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffffff;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background: rgba(76, 175, 80, 0.98);
+                flex-direction: column;
+                padding: 5rem 2rem;
+                transition: right 0.3s ease;
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+                z-index: 1100;
+                align-items: flex-start;
+                gap: 0;
+                overflow-y: auto;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                display: block;
+            }
+
+            .nav-menu a {
+                display: block;
+                width: 100%;
+                padding: 0.75rem 0;
+                text-align: left;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            /* Mobile Dropdown Styles */
+            .dropdown {
+                width: 100%;
+            }
+
+            .dropdown-toggle {
+                width: 100%;
+                justify-content: space-between;
+                padding: 0.75rem 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 0;
+                visibility: hidden;
+                max-height: 0;
+                overflow: hidden;
+                transform: none;
+                transition: all 0.3s ease;
+                background: rgba(255, 255, 255, 0.1);
+                border: none;
+                border-radius: 8px;
+                margin-top: 0.5rem;
+                margin-bottom: 0.5rem;
+                padding: 0;
+                box-shadow: none;
+            }
+
+            .dropdown.active .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                max-height: 200px;
+                padding: 0.5rem 0;
+            }
+
+            .dropdown-menu li {
+                width: 100%;
+            }
+
+            .dropdown-menu a {
+                padding: 0.8rem 1.5rem;
+                display: block;
+                width: 100%;
+            }
+
+            .dropdown.active .dropdown-arrow {
+                transform: rotate(180deg);
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .story-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid, .mission-grid, .team-grid, .achievements-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-images {
+                order: 2;
+            }
+
+            .story-text {
+                order: 1;
+            }
+            /* Center story heading on mobile */
+            .story-text,
+            .story-text h3 {
+                text-align: center;
+            }
+
+            /* Center footer content in mobile */
+            .footer-content {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+            }
+
+            .footer-section {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-logo {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .footer-links {
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .newsletter-form {
+                justify-content: center;
+            }
+            /* Center CTA buttons on mobile */
+            .cta-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+                display: flex;
+                justify-content: center;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <style>
+    @media (max-width: 768px) {
+      .nav-menu {
+        height: 100vh;
+        width: 80%;
+        padding: 4rem 1.5rem;
+        gap: 0;
+      }
+      .nav-menu li { margin: 0; }
+      .nav-menu a { padding: 0.75rem 0; text-align: left; }
+      .dropdown-toggle { padding: 0.75rem 0; }
+      .dropdown-menu a { padding: 0.6rem 1rem; }
+    }
+  </style>
+
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+    <link rel="stylesheet" href="style.css">
+ </head>
+ <body><!-- Header -->
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo"><img src="assets/logo%20black%20(1).webp" alt="Logo" style="filter: brightness(0) invert(1);"></a>
+            </div>
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="Courses.html">Courses</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="nav-auth">
+                    <a href="login.html" class="nav-login-btn">
+                        <i class="fas fa-user-circle"></i> Login / Signup
+                    </a>
+                </div>
+                <div class="nav-right-icons">
+                    <div class="cart-wrapper">
+                        <a href="#" class="cart-icon" id="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge" id="cart-badge">0</span>
+                        </a>
+                        <!-- Mini Cart Dropdown -->
+                        <div class="mini-cart" id="mini-cart">
+                            <button class="cart-close" id="cart-close">&times;</button>
+                            <div class="cart-items" id="cart-items">
+                                <div class="empty-cart-msg">Your cart is empty</div>
+                            </div>
+                            <div class="cart-footer">
+                                <div class="subtotal">
+                                    <span>Subtotal:</span>
+                                    <span id="cart-subtotal">$0.00</span>
+                                </div>
+                                <div class="cart-actions">
+                                    <button class="btn btn-view-cart">View Cart</button>
+                                    <button class="btn btn-checkout">Checkout</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Section 1: Hero About -->
+        <section class="hero-about">
+            <div class="container hero-content">
+                <div class="animated-container">
+                    <h2 class="hero-tagline">ABOUT OUR PLATFORM</h2>
+                    <h1 class="section-title">Empowering Learners <br> Through Tech Excellence</h1>
+                    <p class="hero-description">Stackly is more than just an e-learning platform. We are a community of developers, designers, and innovators committed to bridging the gap between education and industry-leading performance.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">2500+</div>
+                            <div class="stat-label">Online Courses</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">150k+</div>
+                            <div class="stat-label">Active Students</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Expert Mentors</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Our Story -->
+        <section class="story-section">
+            <div class="container story-container">
+                <div class="story-images">
+                    <div class="story-image-wrapper">
+                        <img src="assets/about-01.webp" alt="Our Journey" class="story-image">
+                    </div>
+                    <div class="story-image-wrapper">
+                        <img src="assets/about-02.webp" alt="Collaboration" class="story-image">
+                    </div>
+                    <div class="story-image-wrapper">
+                        <img src="assets/about-03.webp" alt="Growth" class="story-image">
+                    </div>
+                </div>
+                <div class="story-text">
+                    <h3>The Stackly Journey</h3>
+                    <p>Founded in 2024, Stackly began with a simple mission: to make high-quality tech education accessible to everyone, anywhere. We believe that the right skills can change lives and transform industries.</p>
+                    <p>Our curriculum is crafted by industry experts who have worked at top tech companies, ensuring that what you learn is always relevant and practical.</p>
+                    <div class="story-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon"><i class="fas fa-rocket"></i></div>
+                            <div class="highlight-text">
+                                <h4>Fast-Track Learning</h4>
+                                <p>Comprehensive pathways designed for rapid skill acquisition.</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon"><i class="fas fa-certificate"></i></div>
+                            <div class="highlight-text">
+                                <h4>Global Certification</h4>
+                                <p>Earn industry-recognized certificates upon completion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Mission & Values -->
+        <section class="mission-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Mission & Values</h2>
+                    <p class="section-description">We are driven by a set of core principles that guide our every decision and interaction with our community.</p>
+                </div>
+                <div class="mission-grid">
+                    <div class="mission-card">
+                        <div class="mission-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Innovation</h3>
+                        <p>We constantly evolve our teaching methods and platform features to provide the most effective learning experience.</p>
+                    </div>
+                    <div class="mission-card">
+                        <div class="mission-icon"><i class="fas fa-users"></i></div>
+                        <h3>Community</h3>
+                        <p>Building a supportive environment where students can collaborate, network, and grow together.</p>
+                    </div>
+                    <div class="mission-card">
+                        <div class="mission-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Quality</h3>
+                        <p>Maintaining the highest standards in course content, mentorship, and platform performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Meet Our Team -->
+        <section class="team-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Meet Our Experts</h2>
+                    <p class="section-description">Led by visionaries and tech veterans dedicated to your success.</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-image-wrapper">
+                            <img src="assets/team-01.webp" alt="Marcus Chen" class="team-image">
+                            <div class="team-overlay"></div>
+                        </div>
+                        <div class="team-info">
+                            <h4 class="team-name">Marcus Chen</h4>
+                            <p class="team-role">CEO & Founder</p>
+                            <p class="team-bio">Former Lead Engineer with over 15 years of industry experience.</p>
+                            <div class="team-contact">
+                                <a href="#" class="contact-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="contact-icon"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-image-wrapper">
+                            <img src="assets/team-02.webp" alt="Sarah Johnson" class="team-image">
+                            <div class="team-overlay"></div>
+                        </div>
+                        <div class="team-info">
+                            <h4 class="team-name">Sarah Johnson</h4>
+                            <p class="team-role">Head of Curriculum</p>
+                            <p class="team-bio">Expert in instructional design and educational psychology.</p>
+                            <div class="team-contact">
+                                <a href="#" class="contact-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="contact-icon"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-image-wrapper">
+                            <img src="assets/team-03.webp" alt="David Lee" class="team-image">
+                            <div class="team-overlay"></div>
+                        </div>
+                        <div class="team-info">
+                            <h4 class="team-name">David Lee</h4>
+                            <p class="team-role">Student Success Manager</p>
+                            <p class="team-bio">Dedicated to ensuring every learner reaches their career goals.</p>
+                            <div class="team-contact">
+                                <a href="#" class="contact-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="contact-icon"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Gallery -->
+        <section class="achievements-section">
+            <div class="container">
+                <div class="section-header text-center mb-10">
+                    <h2 class="section-title">Our Learning Gallery</h2>
+                    <p class="section-subtitle">Take a look at our vibrant community and learning environment.</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/gallery-01.webp" alt="Workshop" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-title">Collaborative Workshops</h4>
+                            <p class="gallery-description">Students working together on real-world projects.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/gallery-02.webp" alt="Lecture" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-title">Expert Lectures</h4>
+                            <p class="gallery-description">Industry veterans sharing their knowledge.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/gallery-03.webp" alt="Graduation" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-title">Graduation Day</h4>
+                            <p class="gallery-description">Celebrating the success of our graduates.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/gallery-04.webp" alt="Coding" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <h4 class="gallery-title">Tech Environment</h4>
+                            <p class="gallery-description">Immersive learning with the latest tools.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Standardized Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html" class="footer-logo-link">
+                    <img src="assets/logo%20black%20(1).webp" alt="Logo" class="footer-logo">
+                </a>
+                <p>EduLearn is your premier destination for online learning. We empower students worldwide with high-quality education and innovative, industry-relevant learning experiences.</p>
+                <div class="footer-social">
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="far fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="404-1.html">Technology</a>
+                <a href="404-1.html">Business</a>
+                <a href="404-1.html">Arts & Design</a>
+                <a href="404-1.html">Science</a>
+                <a href="404-1.html">Development</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> info@edulearn.com</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-map-marker-alt"></i> aiswrya compelex, avinashi road, coimbatore</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</p>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 stacklyeducation. All rights reserved. | <a href="404-1.html">Privacy Policy</a> | <a href="404-1.html">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar" id="mobile-sidebar">
+        <button class="close-sidebar" id="close-sidebar">&times;</button>
+        <div class="mobile-sidebar-logo">
+            <img src="assets/logo%20black%20(1).webp" alt="Stackly Logo" class="sidebar-logo-img">
+        </div>
+        <nav class="mobile-nav-list">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="Courses.html">Courses</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                 <li><a href="login.html" class="nav-login-btn mobile-nav-login"><i class="fas fa-user-circle"></i> Login / Signup</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile sidebar functionality
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+            const closeSidebar = document.getElementById('close-sidebar');
+
+            const toggleSidebar = (show) => {
+                if (show) {
+                    mobileSidebar.classList.add('active');
+                    sidebarBackdrop.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileSidebar.classList.remove('active');
+                    sidebarBackdrop.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            };
+
+            if (mobileMenuBtn && mobileSidebar && sidebarBackdrop) {
+                mobileMenuBtn.addEventListener('click', () => toggleSidebar(true));
+                if (closeSidebar) closeSidebar.addEventListener('click', () => toggleSidebar(false));
+                sidebarBackdrop.addEventListener('click', () => toggleSidebar(false));
+                mobileSidebar.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => toggleSidebar(false));
+                });
+            }
+
+            // Dropdown functionality
+            document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 991) {
+                        e.preventDefault();
+                        toggle.closest('.dropdown').classList.toggle('active');
+                    }
+                });
+            });
+
+            // Redirect all unimplemented links to 404 page (excluding cart and active navigation)
+            document.querySelectorAll('.btn:not(.dropdown-toggle), button.btn, .social-icon, .footer-links a[href="#"], .contact-icon, .nav-login-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (btn.id === 'cart-icon' || btn.closest('.cart-wrapper')) return;
+                    
+                    const href = btn.getAttribute('href');
+                    if (!href || href === '#' || btn.tagName === 'BUTTON') {
+                        e.preventDefault();
+                        window.location.href = '404-1.html';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+

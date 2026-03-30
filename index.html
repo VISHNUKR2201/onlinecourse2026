@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - Best Online Courses</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top Bar Hidden to match about.html -->
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo"><img src="assets/logo%20black%20(1).webp" alt="Logo"
+                        style="filter: brightness(0) invert(1);"></a>
+            </div>
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="Courses.html">Courses</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="nav-auth">
+                    <a href="login.html" class="nav-login-btn">
+                        <i class="fas fa-user-circle"></i> Login / Signup
+                    </a>
+                </div>
+                <div class="nav-right-icons">
+                    <div class="cart-wrapper">
+                        <a href="#" class="cart-icon" id="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge" id="cart-badge">0</span>
+                        </a>
+                        <!-- Mini Cart Dropdown -->
+                        <div class="mini-cart" id="mini-cart">
+                            <button class="cart-close" id="cart-close">&times;</button>
+                            <div class="cart-items" id="cart-items">
+                                <!-- Items will be dynamically added here -->
+                                <div class="empty-cart-msg">Your cart is empty</div>
+                            </div>
+                            <div class="cart-footer">
+                                <div class="subtotal">
+                                    <span>Subtotal:</span>
+                                    <span id="cart-subtotal">$0.00</span>
+                                </div>
+                                <div class="cart-actions">
+                                    <button class="btn btn-view-cart">View Cart</button>
+                                    <button class="btn btn-checkout">Checkout</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Floating Controls -->
+    <div class="side-controls">
+        <button id="theme-toggle-side" class="side-btn theme-toggle">
+            <i class="fas fa-sun"></i>
+            <span>Dark</span>
+        </button>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button id="scroll-top" class="scroll-top-btn">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="bg-shape bg-dots-left"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="reveal-up">Get <span id="animated-text" class="text-rotate">2500+</span> <br> Best Online
+                        Courses From Stackly</h1>
+                    <p class="reveal-up">Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia
+                        deserunt mollit.</p>
+                    <a href="404-1.html" class="btn btn-hero reveal-up">Find courses <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrap">
+                    <div class="hero-bg-glow"></div>
+                    <img src="img/girl-1.webp" alt="Student" class="student-img">
+
+                    <!-- Decorative Elements Pinned to Image Wrap -->
+                    <div class="shape shape-zigzag">
+                        <svg width="100" height="20" viewBox="0 0 100 20">
+                            <path d="M0 10 L10 0 L20 20 L30 0 L40 20 L50 0 L60 20 L70 0 L80 20 L90 0 L100 10"
+                                fill="none" stroke="#4caf50" stroke-width="3" />
+                        </svg>
+                    </div>
+                    <div class="shape shape-circle"></div>
+                    <div class="shape shape-semi-circle"></div>
+                    <div class="shape shape-dots-small"></div>
+
+                    <!-- Instructor Card -->
+                    <div class="instructor-card">
+                        <span class="card-title">Instructor</span>
+                        <div class="card-footer">
+                            <div class="avatar-group">
+                                <img src="images/lf1.webp" alt="Avatar">
+                                <img src="images/lm1.webp" alt="Avatar">
+                                <img src="images/lf2.webp" alt="Avatar">
+                                <img src="images/lm2.webp" alt="Avatar">
+                                <div class="avatar-plus"><i class="fas fa-plus"></i></div>
+                            </div>
+                            <span class="hero-card-text"><strong>200+</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Top Categories</span>
+                <h2 class="reveal-up">Explore Our Top Categories</h2>
+                <div class="section-divider">
+                    <svg width="80" height="12" viewBox="0 0 80 12">
+                        <path d="M0 10 Q20 0 40 10 T80 10" fill="none" stroke="#4caf50" stroke-width="3"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <p class="reveal-up">Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore
+                </p>
+            </div>
+
+            <div class="categories-grid">
+                <!-- 1. Business Management -->
+                <div class="category-card cat-teal">
+                    <div class="cat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="cat-content">
+                        <h3>Business Management</h3>
+                        <p>23 Courses</p>
+                    </div>
+                </div>
+                <!-- 2. Arts & Design -->
+                <div class="category-card cat-red">
+                    <div class="cat-icon"><i class="fas fa-palette"></i></div>
+                    <div class="cat-content">
+                        <h3>Arts & Design</h3>
+                        <p>18 Courses</p>
+                    </div>
+                </div>
+                <!-- 3. Personal Development -->
+                <div class="category-card cat-green">
+                    <div class="cat-icon"><i class="fas fa-seedling"></i></div>
+                    <div class="cat-content">
+                        <h3>Personal Development</h3>
+                        <p>32 Courses</p>
+                    </div>
+                </div>
+                <!-- 4. Health & Fitness -->
+                <div class="category-card cat-yellow">
+                    <div class="cat-icon"><i class="fas fa-heartbeat"></i></div>
+                    <div class="cat-content">
+                        <h3>Health & Fitness</h3>
+                        <p>15 Courses</p>
+                    </div>
+                </div>
+                <!-- 5. Data Science -->
+                <div class="category-card cat-purple">
+                    <div class="cat-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="cat-content">
+                        <h3>Data Science</h3>
+                        <p>28 Courses</p>
+                    </div>
+                </div>
+                <!-- 6. Marketing -->
+                <div class="category-card cat-magenta">
+                    <div class="cat-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div class="cat-content">
+                        <h3>Marketing</h3>
+                        <p>21 Courses</p>
+                    </div>
+                </div>
+                <!-- 7. Business & Finance -->
+                <div class="category-card cat-blue">
+                    <div class="cat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="cat-content">
+                        <h3>Business & Finance</h3>
+                        <p>19 Courses</p>
+                    </div>
+                </div>
+                <!-- 8. Computer Science -->
+                <div class="category-card cat-orange">
+                    <div class="cat-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="cat-content">
+                        <h3>Computer Science</h3>
+                        <p>45 Courses</p>
+                    </div>
+                </div>
+                <!-- 9. Video & Photography -->
+                <div class="category-card cat-cyan">
+                    <div class="cat-icon"><i class="fas fa-camera-retro"></i></div>
+                    <div class="cat-content">
+                        <h3>Video & Photography</h3>
+                        <p>12 Courses</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container about-container">
+            <div class="about-visuals">
+                <div class="visual-container">
+                    <!-- Decorative Elements -->
+                    <div class="about-shape shape-semi-circle-red">
+                        <svg width="150" height="75" viewBox="0 0 150 75">
+                            <path d="M0 75 A75 75 0 0 1 150 75" fill="none" stroke="#ee4a62" stroke-width="3"
+                                stroke-dasharray="8,8" />
+                        </svg>
+                    </div>
+                    <div class="about-shape shape-dots-teal"></div>
+
+                    <!-- Main Image -->
+                    <img src="assets/about-student.webp" alt="About Student" class="about-main-img">
+
+                    <!-- Floating Video Card -->
+                    <div class="floating-card video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="assets/video-thumb.webp" alt="Video" class="video-thumb">
+                            <div class="play-btn-pulse">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="skeleton-text">
+                            <div class="sk-line long"></div>
+                            <div class="sk-line short"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="about-content">
+                <span class="section-tag">About Us</span>
+                <h2 class="about-heading reveal-right">Learn & Grow Your Skills From <span
+                        class="highlight-anywhere">Anywhere</span></h2>
+                <div class="anywhere-underline">
+                    <svg width="180" height="15" viewBox="0 0 180 15">
+                        <path d="M0 10 Q90 -5 180 10" fill="none" stroke="#4caf50" stroke-width="4"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+
+                <p class="about-p reveal-right">Stackly is dedicated to bridging the gap between industry requirements
+                    and academic learning, providing students with project-based training that translates directly to
+                    real-world impact.</p>
+
+                <ul class="about-checklist">
+                    <li><i class="fas fa-check-circle"></i> Expert Trainers</li>
+                    <li><i class="fas fa-check-circle"></i> Online Remote Learning</li>
+                    <li><i class="fas fa-check-circle"></i> Lifetime Access</li>
+                </ul>
+
+                <a href="404-1.html" class="btn btn-hero">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Courses Section -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Popular Courses</span>
+                <h2 class="reveal-up">Pick A Course To Get Started</h2>
+                <div class="section-divider">
+                    <svg width="120" height="15" viewBox="0 0 120 15">
+                        <path d="M0 10 Q60 -5 120 10" fill="none" stroke="#4caf50" stroke-width="4"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="courses-grid" id="courses-grid">
+                <!-- Courses will be dynamically rendered here by JavaScript -->
+            </div>
+
+            <div class="courses-footer">
+                <a href="404-1.html" class="btn btn-hero">Browse more courses <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+    <!-- Statistics & Counters Section -->
+    <section class="statistics-section" id="stats-section">
+        <!-- Decorative Shapes -->
+        <div class="stat-shape shape-semi-circle-rotate">
+            <svg width="180" height="90" viewBox="0 0 180 90">
+                <path d="M0 90 A90 90 0 0 1 180 90" fill="none" stroke="#ee4a62" stroke-width="3"
+                    stroke-dasharray="10,10" />
+            </svg>
+        </div>
+        <div class="stat-shape shape-dots-teal-grid"></div>
+        <div class="stat-shape shape-organic-blob">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#f8b81f"
+                    d="M44.7,-76.4C58.2,-69.2,69.7,-57.4,77.1,-43.6C84.4,-29.8,87.7,-14.9,86.5,-0.7C85.3,13.5,79.5,27,71.4,39.6C63.2,52.2,52.6,63.9,39.9,71.2C27.2,78.5,12.4,81.4,-2.2,85.2C-16.7,89,-33.5,93.6,-47.1,88.1C-60.7,82.6,-71,67,-78.9,51.1C-86.8,35.2,-92.3,19,-91,3.7C-89.6,-11.5,-81.4,-25.9,-71.4,-38C-61.4,-50.1,-49.6,-60,-36.5,-67.4C-23.4,-74.8,-8.9,-79.8,4.7,-88.1C18.3,-96.3,31.2,-83.6,44.7,-76.4Z"
+                    transform="translate(100 100)" opacity="0.15" />
+            </svg>
+        </div>
+        <div class="stat-shape shape-dots-pink-grid"></div>
+
+        <div class="container">
+            <div class="stat-card">
+                <div class="stat-grid">
+                    <!-- Top Left: Students -->
+                    <div class="stat-item">
+                        <div class="stat-value" style="color: #4caf50;">
+                            <span class="num-counter" data-target="45.2">0</span><span class="suffix">K</span>
+                        </div>
+                        <span class="stat-label">STUDENT ENROLLED</span>
+                    </div>
+
+                    <!-- Top Right: Class Completed -->
+                    <div class="stat-item">
+                        <div class="stat-value" style="color: #ee4a62;">
+                            <span class="num-counter" data-target="32.4">0</span><span class="suffix">K</span>
+                        </div>
+                        <span class="stat-label">CLASS COMPLETED</span>
+                    </div>
+
+                    <!-- Bottom Left: Instructors -->
+                    <div class="stat-item">
+                        <div class="stat-value" style="color: #f8b81f;">
+                            <span class="num-counter" data-target="354">0</span><span class="suffix">+</span>
+                        </div>
+                        <span class="stat-label">TOP INSTRUCTORS</span>
+                    </div>
+
+                    <!-- Bottom Right: Satisfaction -->
+                    <div class="stat-item">
+                        <div class="stat-value" style="color: #8e56ff;">
+                            <span class="num-counter" data-target="100">0</span><span class="suffix">%</span>
+                        </div>
+                        <span class="stat-label">SATISFACTION RATE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container testimonials-container">
+            <!-- Left Column: Content -->
+            <div class="testimonial-content">
+                <span class="testimonial-tag">TESTIMONIALS</span>
+                <h2 class="testimonial-heading reveal-up">What Our Students <br> Have To Say</h2>
+                <div class="testimonial-underline">
+                    <svg width="120" height="15" viewBox="0 0 120 15">
+                        <path d="M0 10 Q60 -5 120 10" fill="none" stroke="#4caf50" stroke-width="4"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <p class="testimonial-p reveal-up">Hear from our alumni who have successfully transitioned into
+                    high-growth roles at global technology firms after completing our intensive bootcamps.</p>
+                <a href="404-1.html" class="btn btn-hero">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Right Column: Slider -->
+            <div class="testimonial-slider-wrap">
+                <div class="testimonial-slider" id="testimonial-slider">
+                    <!-- Testimonial Card 1 -->
+                    <div class="testimonial-card">
+                        <div class="avatar-wrap">
+                            <img src="images/leader3.webp" alt="Student" class="avatar-img">
+                            <div class="quote-badge">99</div>
+                        </div>
+                        <p class="testimonial-text">The mentorship and projects provided by Stackly were instrumental in
+                            helping me secure my first role as a Senior Frontend Developer.</p>
+                        <div class="card-footer h-footer">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="student-name">Thomas Lopez</h4>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Card 2 -->
+                    <div class="testimonial-card">
+                        <div class="avatar-wrap">
+                            <img src="images/lm3.webp" alt="Student" class="avatar-img">
+                            <div class="quote-badge">99</div>
+                        </div>
+                        <p class="testimonial-text">The mentorship and projects provided by Stackly were instrumental in
+                            helping me secure my first role as a Senior Frontend Developer.</p>
+                        <div class="card-footer h-footer">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="student-name">Amber Page</h4>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Card 3 -->
+                    <div class="testimonial-card">
+                        <div class="avatar-wrap">
+                            <img src="images/lm4.webp" alt="Student" class="avatar-img">
+                            <div class="quote-badge">99</div>
+                        </div>
+                        <p class="card-text">The mentorship and projects provided by Stackly were instrumental in
+                            helping me secure my first role as a Senior Frontend Developer.</p>
+                        <div class="card-footer h-footer">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="student-name">Robert Smith</h4>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Card 4 -->
+                    <div class="testimonial-card">
+                        <div class="avatar-wrap">
+                            <img src="images/lm5.webp" alt="Student" class="avatar-img">
+                            <div class="quote-badge">99</div>
+                        </div>
+                        <p class="card-text">The mentorship and projects provided by Stackly were instrumental in
+                            helping me secure my first role as a Senior Frontend Developer.</p>
+                        <div class="card-footer h-footer">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="student-name">Emma Wilson</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="cta-banner">
+        <!-- Floating Decorations -->
+        <div class="cta-shape shape-dots-teal-top-right"></div>
+        <div class="cta-shape shape-zigzag-bottom-left">
+            <svg width="80" height="20" viewBox="0 0 80 20">
+                <path d="M0 10 L10 0 L20 20 L30 0 L40 20 L50 0 L60 20 L70 0 L80 20" fill="none" stroke="#4caf50"
+                    stroke-width="3" />
+            </svg>
+        </div>
+        <div class="cta-shape shape-dots-pink-bottom-left"></div>
+
+        <div class="container cta-container">
+            <h2 class="cta-heading reveal-up">Get Your Quality Skills <span
+                    class="highlight-anywhere">Certificate</span> Through Stackly</h2>
+            <a href="404-1.html" class="btn btn-hero cta-btn">Get started now <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Our Partners Section -->
+    <section class="partners-section">
+        <div class="container partners-container">
+            <!-- Left Column: Text -->
+            <div class="partners-content">
+                <span class="partners-tag">OUR PARTNERS</span>
+                <h2 class="partners-heading reveal-up">Learn with Our <br> Partners</h2>
+                <div class="partners-underline">
+                    <svg width="120" height="15" viewBox="0 0 120 15">
+                        <path d="M0 10 Q60 -5 120 10" fill="none" stroke="#4caf50" stroke-width="4"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <p class="partners-p reveal-up">Collaborating with industry leaders to provide our students with
+                    exclusive internships and career opportunities.</p>
+            </div>
+
+            <!-- Right Column: Logo Grid -->
+            <div class="partners-grid-wrap">
+                <div class="partners-grid">
+                    <div class="partner-card"><img src="img/partner1.webp" alt="Partner 1"></div>
+                    <div class="partner-card"><img src="img/partner2.webp" alt="Partner 2"></div>
+                    <div class="partner-card"><img src="img/partner3.webp" alt="Partner 3"></div>
+                    <div class="partner-card"><img src="img/partner2.webp" alt="Partner 4"></div>
+                    <div class="partner-card"><img src="img/partner3.webp" alt="Partner 5"></div>
+                    <div class="partner-card"><img src="img/partner1.webp" alt="Partner 6"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Articles (Blog) Section -->
+    <section class="latest-articles">
+        <div class="container articles-container">
+            <div class="section-header">
+                <span class="section-tag">LATEST ARTICLES</span>
+                <h2 class="section-heading reveal-up">Get News with Stackly</h2>
+                <div class="section-underline">
+                    <svg width="120" height="15" viewBox="0 0 120 15">
+                        <path d="M0 10 Q60 -5 120 10" fill="none" stroke="#4caf50" stroke-width="4"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="articles-grid">
+                <!-- Blog Card 1 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="img/blog1.webp" alt="Become a Better Blogger">
+                    </div>
+
+                    <div class="blog-content">
+                        <span class="blog-category">ONLINE</span>
+                        <h3 class="blog-title">Become a Better Blogger: Content Planning</h3>
+                        <div class="blog-meta">
+                            <span class="meta-item"><i class="far fa-calendar-alt"></i> Oct 10, 2026</span>
+                            <span class="meta-item"><i class="far fa-comments"></i> Com 9</span>
+                        </div>
+                        <p class="blog-excerpt">Deep dive into the latest trends in software engineering, from advanced
+                            React patterns to the future of AI-driven development.</p>
+                    </div>
+                </article>
+
+                <!-- Blog Card 2 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="img/blog2.webp" alt="Machine Learning Concepts">
+                    </div>
+
+                    <div class="blog-content">
+                        <span class="blog-category">LECTURE</span>
+                        <h3 class="blog-title">Introduction to Machine Learning Core Concepts</h3>
+                        <div class="blog-meta">
+                            <span class="meta-item"><i class="far fa-calendar-alt"></i> Oct 12, 2026</span>
+                            <span class="meta-item"><i class="far fa-comments"></i> Com 15</span>
+                        </div>
+                        <p class="blog-excerpt">Deep dive into the latest trends in software engineering, from advanced
+                            React patterns to the future of AI-driven development.</p>
+                    </div>
+                </article>
+
+                <!-- Blog Card 3 -->
+                <article class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="img/blog3.webp" alt="Startup Growth Strategy">
+                    </div>
+
+                    <div class="blog-content">
+                        <span class="blog-category">BUSINESS</span>
+                        <h3 class="blog-title">How to Grow Your Startup in Record Time</h3>
+                        <div class="blog-meta">
+                            <span class="meta-item"><i class="far fa-calendar-alt"></i> Oct 15, 2026</span>
+                            <span class="meta-item"><i class="far fa-comments"></i> Com 24</span>
+                        </div>
+                        <p class="blog-excerpt">Deep dive into the latest trends in software engineering, from advanced
+                            React patterns to the future of AI-driven development.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- Instructors Section -->
+    <section class="instructors-section" id="instructors">
+        <div class="container text-center">
+            <div class="section-header reveal-up">
+                <span class="section-tag" style="color: #64748b;">INSTRUCTORS</span>
+                <h2 class="section-title">Course Instructors</h2>
+                <div class="section-divider">
+                    <svg width="200" height="12" viewBox="0 0 200 12" preserveAspectRatio="none">
+                        <path d="M0,6 Q100,0 200,6" stroke="#4caf50" stroke-width="4" fill="transparent" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="instructors-grid">
+                <!-- Instructor 1 -->
+                <div class="mentor-card reveal-up">
+                    <div class="mentor-image-wrapper">
+                        <img src="img/instr_p1.webp" alt="Dr. Sarah Johnson">
+                        <div class="social-overlay">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <ul class="social-links">
+                                <li style="transition-delay: 0.1s;"><a href="404-1.html"><i
+                                            class="fab fa-facebook-f"></i></a></li>
+                                <li style="transition-delay: 0.2s;"><a href="404-1.html"><i
+                                            class="fab fa-twitter"></i></a></li>
+                                <li style="transition-delay: 0.3s;"><a href="404-1.html"><i
+                                            class="fab fa-linkedin-in"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <p>Computer Science Expert</p>
+                    </div>
+                </div>
+
+                <!-- Instructor 2 -->
+                <div class="mentor-card reveal-up">
+                    <div class="mentor-image-wrapper">
+                        <img src="img/instr_p2.webp" alt="Dr. Robert Fox">
+                        <div class="social-overlay">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <ul class="social-links">
+                                <li style="transition-delay: 0.1s;"><a href="404-1.html"><i
+                                            class="fab fa-facebook-f"></i></a></li>
+                                <li style="transition-delay: 0.2s;"><a href="404-1.html"><i
+                                            class="fab fa-twitter"></i></a></li>
+                                <li style="transition-delay: 0.3s;"><a href="404-1.html"><i
+                                            class="fab fa-linkedin-in"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Dr. Robert Fox</h3>
+                        <p>Data Science Specialist</p>
+                    </div>
+                </div>
+
+                <!-- Instructor 3 -->
+                <div class="mentor-card reveal-up">
+                    <div class="mentor-image-wrapper">
+                        <img src="img/instr_p3.webp" alt="Marcus Chen">
+                        <div class="social-overlay">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <ul class="social-links">
+                                <li style="transition-delay: 0.1s;"><a href="404-1.html"><i
+                                            class="fab fa-facebook-f"></i></a></li>
+                                <li style="transition-delay: 0.2s;"><a href="404-1.html"><i
+                                            class="fab fa-twitter"></i></a></li>
+                                <li style="transition-delay: 0.3s;"><a href="404-1.html"><i
+                                            class="fab fa-linkedin-in"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Marcus Chen</h3>
+                        <p>Digital Marketing Guru</p>
+                    </div>
+                </div>
+
+                <!-- Instructor 4 -->
+                <div class="mentor-card reveal-up">
+                    <div class="mentor-image-wrapper">
+                        <img src="img/instr_p1.webp" alt="Jessica Lee">
+                        <div class="social-overlay">
+                            <button class="share-btn"><i class="fas fa-share-alt"></i></button>
+                            <ul class="social-links">
+                                <li style="transition-delay: 0.1s;"><a href="404-1.html"><i
+                                            class="fab fa-facebook-f"></i></a></li>
+                                <li style="transition-delay: 0.2s;"><a href="404-1.html"><i
+                                            class="fab fa-twitter"></i></a></li>
+                                <li style="transition-delay: 0.3s;"><a href="404-1.html"><i
+                                            class="fab fa-linkedin-in"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Jessica Lee</h3>
+                        <p>Creative Arts Director</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer Section -->
+    <!-- Standardized Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html" class="footer-logo-link">
+                    <img src="assets/logo%20black%20(1).webp" alt="Logo" class="footer-logo">
+                </a>
+                <p>EduLearn is your premier destination for online learning. We empower students worldwide with
+                    high-quality education and innovative, industry-relevant learning experiences.</p>
+                <div class="footer-social">
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="far fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="404-1.html">Technology</a>
+                <a href="404-1.html">Business</a>
+                <a href="404-1.html">Arts & Design</a>
+                <a href="404-1.html">Science</a>
+                <a href="404-1.html">Development</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> info@edulearn.com</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-map-marker-alt"></i> aiswrya compelex, avinashi road, coimbatore</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</p>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 stacklyeducation. All rights reserved. | <a href="404-1.html">Privacy Policy</a> | <a
+                    href="404-1.html">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="scroll-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script src="script.js"></script>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar" id="mobile-sidebar">
+        <button class="close-sidebar" id="close-sidebar">&times;</button>
+        <div class="mobile-sidebar-logo">
+            <img src="assets/logo%20black%20(1).webp" alt="Stackly Logo" class="sidebar-logo-img">
+        </div>
+        <nav class="mobile-nav-list">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="Courses.html">Courses</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="login.html" class="nav-login-btn mobile-nav-login"><i class="fas fa-user-circle"></i> Login
+                        / Signup</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+</body>
+
+</html>

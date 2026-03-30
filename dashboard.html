@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduLearn</title>
+    <!-- Standard Dependencies -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4caf50;
+            --primary-dark: #388e3c;
+            --primary-light: #e8f5e9;
+            --sidebar-bg: #ffffff;
+            --main-bg: #f8fafc;
+            --text-main: #1e293b;
+            --text-secondary: #64748b;
+            --border: #f1f5f9;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--main-bg);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1.5rem 3rem 1.5rem;
+            z-index: 100;
+            transition: var(--transition);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .logo-section {
+            padding-bottom: 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-section img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            font-weight: 700;
+            margin: 1.5rem 0 0.75rem 0.5rem;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: var(--transition);
+            gap: 0.75rem;
+        }
+
+        .nav-item i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .back-to-store {
+            margin-top: 1rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+        }
+
+        .back-to-store:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content Styling */
+        .main-wrapper {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .top-bar {
+            height: 80px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .sidebar-close {
+            display: none;
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 32px;
+            height: 32px;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .search-bar {
+            background: #f1f5f9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 1rem;
+            gap: 0.75rem;
+            width: 350px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .search-bar i {
+            color: var(--text-secondary);
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: var(--border);
+            color: var(--primary);
+        }
+
+        .icon-btn .dot {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 8px;
+            height: 8px;
+            background: #f44336;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-left: 1rem;
+            border-left: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        /* Dashboard Content Area */
+        .content-area {
+            padding: 2.5rem;
+        }
+
+        .header-greeting {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .header-greeting h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-greeting p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Metric Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: var(--transition);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .metric-info h3 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .metric-info .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-info .trend {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .trend.up { color: #10b981; }
+        .trend.down { color: #f43f5e; }
+
+        .green-bg { background: #ecfdf5; color: #10b981; }
+        .blue-bg { background: #eff6ff; color: #3b82f6; }
+        .orange-bg { background: #fff7ed; color: #f97316; }
+        .purple-bg { background: #f5f3ff; color: #8b5cf6; }
+
+        /* Chart & Assignments Grid */
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .panel-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        /* Fake Chart Styling */
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-name { font-weight: 600; font-size: 0.95rem; }
+        .progress-val { font-weight: 700; color: var(--primary); }
+
+        .progress-bar-bg {
+            height: 10px;
+            background: #f1f5f9;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #81c784);
+            border-radius: 5px;
+        }
+
+        /* Assignment Table Styling */
+        .assignment-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .assignment-table th {
+            text-align: left;
+            padding-bottom: 1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .assignment-table td {
+            padding: 1rem 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-completed { background: #ecfdf5; color: #10b981; }
+        .badge-pending { background: #fff7ed; color: #f97316; }
+        .badge-missing { background: #fef2f2; color: #ef4444; }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                z-index: 1000;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+                width: 260px;
+                padding: 1.5rem;
+            }
+
+            .sidebar-close { display: flex; }
+
+            .main-wrapper {
+                margin-left: 0;
+            }
+
+            .top-bar {
+                padding: 0 1.5rem;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .search-bar {
+                display: none; /* Hide search bar on small mobile if needed, or adjust width */
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1.5rem !important;
+            }
+            .day-column {
+                min-height: auto !important;
+                width: 100% !important;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .content-area {
+                padding: 1.5rem;
+            }
+
+            .header-greeting h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .schedule-grid {
+                grid-template-columns: 1fr !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1.5rem !important;
+            }
+            
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .assignment-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .top-bar-right .user-info {
+                display: none;
+            }
+        }
+
+        /* Assignments Section */
+        .assignment-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .assignment-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .assignment-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .assignment-info h3 { font-size: 1.05rem; margin-bottom: 0.25rem; font-weight: 700; }
+        .assignment-info p { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .section-subtitle { font-size: 1.2rem; font-weight: 700; margin: 2rem 0 1rem 0; color: var(--text-primary); }
+
+        /* Schedule Section */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .day-column {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 1.25rem;
+            min-height: 450px;
+            border: 1px solid var(--border);
+        }
+
+        .day-header { font-weight: 800; margin-bottom: 1.25rem; border-bottom: 2px solid var(--primary-light); padding-bottom: 0.5rem; text-align: center; }
+
+        .event-card {
+            padding: 0.85rem;
+            border-radius: 12px;
+            margin-bottom: 0.85rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-left: 4px solid;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .event-lecture { background: #eff6ff; color: #1e40af; border-left-color: #3b82f6; }
+        .event-lab { background: #fff7ed; color: #9a3412; border-left-color: #f97316; }
+        .event-deadline { background: #fef2f2; color: #991b1b; border-left-color: #ef4444; }
+
+        /* Performance Visuals */
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        
+        .radial-progress {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 75%, #f1f5f9 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            position: relative;
+        }
+
+        .radial-progress::after {
+            content: "75%";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .mini-bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .bar-item { display: flex; align-items: center; gap: 1rem; }
+        .bar-label { width: 80px; font-size: 0.85rem; font-weight: 600; }
+        .bar-wrap { flex: 1; height: 10px; background: #f1f5f9; border-radius: 5px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--primary); border-radius: 5px; }
+
+        /* Settings Form */
+        .settings-form {
+            max-width: 600px;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        .form-group input { width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid var(--border); outline: none; }
+        .btn-save { padding: 0.85rem 2rem; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Courses Grid Styling */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card-premium {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .course-card-premium:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+        }
+
+        .course-card-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .course-card-body {
+            padding: 1.5rem;
+        }
+
+        .course-tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .course-card-body h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .instructor-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .instructor-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .course-progress-container {
+            margin-top: 1rem;
+        }
+
+        .btn-continue {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-continue:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <a href="index.html"><img src="assets/logo black (1).webp" alt="EduLearn Logo"></a>
+            <div class="sidebar-close" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item back-to-store">
+                <i class="fas fa-arrow-left"></i> Back to Store
+            </a>
+
+            <div class="nav-label">Main Menu</div>
+            <a href="#" class="nav-item active" id="nav-dashboard" onclick="showSection('overview-section', 'nav-dashboard')">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="#" class="nav-item" id="nav-courses" onclick="showSection('courses-section', 'nav-courses')">
+                <i class="fas fa-book"></i> My Courses
+            </a>
+            <a href="#" class="nav-item" id="nav-assignments" onclick="showSection('assignments-section', 'nav-assignments')">
+                <i class="fas fa-file-signature"></i> Assignments
+            </a>
+            <a href="#" class="nav-item" id="nav-schedule" onclick="showSection('schedule-section', 'nav-schedule')">
+                <i class="fas fa-calendar-alt"></i> Schedule
+            </a>
+
+            <div class="nav-label">Analytics</div>
+            <a href="#" class="nav-item" id="nav-performance" onclick="showSection('performance-section', 'nav-performance')">
+                <i class="fas fa-chart-line"></i> Performance
+            </a>
+            <a href="#" class="nav-item" id="nav-grades" onclick="showSection('grades-section', 'nav-grades')">
+                <i class="fas fa-graduation-cap"></i> Grades
+            </a>
+
+            <div class="nav-label">Account</div>
+            <a href="#" class="nav-item" id="nav-settings" onclick="showSection('settings-section', 'nav-settings')">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+            <a href="login.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-bar">
+            <div class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search courses, assignments...">
+            </div>
+
+            <div class="top-bar-right">
+                <a href="404-1.html" class="icon-btn" style="text-decoration:none;color:inherit;">
+                    <i class="far fa-bell"></i>
+                    <span class="dot"></span>
+                </a>
+                <a href="404-1.html" class="icon-btn" style="text-decoration:none;color:inherit;">
+                    <i class="far fa-comment-dots"></i>
+                </a>
+                <div class="user-profile">
+                    <img src="images/leader3.webp" alt="User Avatar" class="user-avatar">
+                    <div class="user-info">
+                        <div style="font-weight: 700; font-size: 0.9rem;" id="user-profile-name">Alex Johnson</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Student ID: #8849</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <!-- Overview Section -->
+            <section id="overview-section">
+                <div class="header-greeting">
+                    <h1>Overview. 🔥</h1>
+                    <p id="user-welcome-msg">Welcome back, Alex! Ready to continue your learning journey?</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon green-bg">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Active Courses</h3>
+                            <div class="value">12</div>
+                            <div class="trend up"><i class="fas fa-arrow-up"></i> 12.5%</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon blue-bg">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Assignments</h3>
+                            <div class="value">24</div>
+                            <div class="trend up"><i class="fas fa-arrow-up"></i> 8.2%</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon orange-bg">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Study Hours</h3>
+                            <div class="value">145h</div>
+                            <div class="trend up"><i class="fas fa-arrow-up"></i> 15.4%</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon purple-bg">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Grade Avg</h3>
+                            <div class="value">92%</div>
+                            <div class="trend up"><i class="fas fa-arrow-up"></i> 2.1%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-grid">
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h2>Course Progress</h2>
+                            <div class="tab-filters" style="display: flex; gap: 0.5rem;">
+                                <button class="filter-btn active" id="btn-monthly" onclick="switchProgress('monthly')" style="padding: 0.4rem 1rem; border-radius: 8px; border: none; background: var(--primary-light); color: var(--primary); font-weight: 600; cursor: pointer; transition: all 0.3s;">Monthly</button>
+                                <button class="filter-btn" id="btn-weekly" onclick="switchProgress('weekly')" style="padding: 0.4rem 1rem; border-radius: 8px; border: none; background: transparent; color: var(--text-secondary); font-weight: 600; cursor: pointer; transition: all 0.3s;">Weekly</button>
+                            </div>
+                        </div>
+                        <div class="progress-list" id="progress-list">
+                            <!-- Bars injected by JS -->
+                        </div>
+                    </div>
+
+                    <script>
+                        const progressData = {
+                            monthly: [
+                                { name: 'Web Development Bootcamp', val: 85 },
+                                { name: 'Data Science Mastery',     val: 65 },
+                                { name: 'Advanced UI/UX Design',    val: 40 },
+                                { name: 'Python for Automation',    val: 92 }
+                            ],
+                            weekly: [
+                                { name: 'Web Development Bootcamp', val: 30 },
+                                { name: 'Data Science Mastery',     val: 18 },
+                                { name: 'Advanced UI/UX Design',    val: 55 },
+                                { name: 'Python for Automation',    val: 12 }
+                            ]
+                        };
+
+                        function switchProgress(type) {
+                            // Update buttons
+                            const activeStyle  = { bg: 'var(--primary-light)', color: 'var(--primary)' };
+                            const idleStyle    = { bg: 'transparent',          color: 'var(--text-secondary)' };
+                            const btnMonthly = document.getElementById('btn-monthly');
+                            const btnWeekly  = document.getElementById('btn-weekly');
+                            if (type === 'monthly') {
+                                btnMonthly.style.background = activeStyle.bg;
+                                btnMonthly.style.color      = activeStyle.color;
+                                btnWeekly.style.background  = idleStyle.bg;
+                                btnWeekly.style.color       = idleStyle.color;
+                            } else {
+                                btnWeekly.style.background   = activeStyle.bg;
+                                btnWeekly.style.color        = activeStyle.color;
+                                btnMonthly.style.background  = idleStyle.bg;
+                                btnMonthly.style.color       = idleStyle.color;
+                            }
+
+                            // Render bars
+                            const list = document.getElementById('progress-list');
+                            list.innerHTML = '';
+                            progressData[type].forEach(item => {
+                                const div = document.createElement('div');
+                                div.className = 'progress-item';
+                                div.innerHTML = `
+                                    <div class="progress-top">
+                                        <span class="course-name">${item.name}</span>
+                                        <span class="progress-val">${item.val}%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" style="width: 0%; transition: width 0.7s ease;"></div>
+                                    </div>`;
+                                list.appendChild(div);
+                                // Animate after paint
+                                requestAnimationFrame(() => {
+                                    requestAnimationFrame(() => {
+                                        div.querySelector('.progress-bar-fill').style.width = item.val + '%';
+                                    });
+                                });
+                            });
+                        }
+
+                        // Init with Monthly on load
+                        document.addEventListener('DOMContentLoaded', () => switchProgress('monthly'));
+                    </script>
+
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h2>Recent Grades</h2>
+                            <a href="404-1.html" style="color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: 600;">View All</a>
+                        </div>
+                        <table class="assignment-table">
+                            <thead>
+                                <tr>
+                                    <th>Assignment</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>React Basics Quiz</td>
+                                    <td style="font-weight: 700;">A+</td>
+                                    <td><span class="status-badge badge-completed">Graded</span></td>
+                                </tr>
+                                <tr>
+                                    <td>SQL Project #1</td>
+                                    <td style="font-weight: 700;">B</td>
+                                    <td><span class="status-badge badge-completed">Graded</span></td>
+                                </tr>
+                                <tr>
+                                    <td>UX Case Study</td>
+                                    <td style="font-weight: 700;">-</td>
+                                    <td><span class="status-badge badge-pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Final Exam</td>
+                                    <td style="font-weight: 700;">-</td>
+                                    <td><span class="status-badge badge-pending">Upcoming</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Courses Section -->
+            <section id="courses-section" class="hidden">
+                <div class="header-greeting">
+                    <h1>My Courses. 📚</h1>
+                    <p>You are currently enrolled in 12 courses.</p>
+                </div>
+
+                <div class="courses-grid">
+                    <!-- Course 1 -->
+                    <div class="course-card-premium">
+                        <img src="images/1.webp" alt="Course" class="course-card-image">
+                        <div class="course-card-body">
+                            <span class="course-tag">Web Development</span>
+                            <h3>Full-Stack Web Bootcamp</h3>
+                            <div class="course-meta">
+                                <div class="instructor-info">
+                                    <img src="images/leader3.webp" alt="Instructor" class="instructor-avatar">
+                                    <span>Dr. Sarah Johnson</span>
+                                </div>
+                                <span><i class="far fa-play-circle"></i> 24/48 Lessons</span>
+                            </div>
+                            <div class="course-progress-container">
+                                <div class="progress-top">
+                                    <span class="course-name">Course Progress</span>
+                                    <span class="progress-val">85%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <a href="404-1.html" class="btn-continue" style="display:block;text-align:center;text-decoration:none;">Resume Lesson</a>
+                        </div>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="course-card-premium">
+                        <img src="images/2.webp" alt="Course" class="course-card-image">
+                        <div class="course-card-body">
+                            <span class="course-tag">Data Science</span>
+                            <h3>Python for Data Science</h3>
+                            <div class="course-meta">
+                                <div class="instructor-info">
+                                    <img src="images/leader5.webp" alt="Instructor" class="instructor-avatar">
+                                    <span>Prof. Michael Chen</span>
+                                </div>
+                                <span><i class="far fa-play-circle"></i> 18/32 Lessons</span>
+                            </div>
+                            <div class="course-progress-container">
+                                <div class="progress-top">
+                                    <span class="course-name">Course Progress</span>
+                                    <span class="progress-val">65%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <a href="404-1.html" class="btn-continue" style="display:block;text-align:center;text-decoration:none;">Resume Lesson</a>
+                        </div>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="course-card-premium">
+                        <img src="images/3.webp" alt="Course" class="course-card-image">
+                        <div class="course-card-body">
+                            <span class="course-tag">Design</span>
+                            <h3>Advanced UI/UX Principles</h3>
+                            <div class="course-meta">
+                                <div class="instructor-info">
+                                    <img src="images/lm1.webp" alt="Instructor" class="instructor-avatar">
+                                    <span>Emily Rodriguez</span>
+                                </div>
+                                <span><i class="far fa-play-circle"></i> 12/40 Lessons</span>
+                            </div>
+                            <div class="course-progress-container">
+                                <div class="progress-top">
+                                    <span class="course-name">Course Progress</span>
+                                    <span class="progress-val">40%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 40%;"></div>
+                                </div>
+                            </div>
+                            <a href="404-1.html" class="btn-continue" style="display:block;text-align:center;text-decoration:none;">Resume Lesson</a>
+                        </div>
+                    </div>
+
+                    <!-- Course 4 -->
+                    <div class="course-card-premium">
+                        <img src="images/4.webp" alt="Course" class="course-card-image">
+                        <div class="course-card-body">
+                            <span class="course-tag">Marketing</span>
+                            <h3>Digital Marketing Mastery</h3>
+                            <div class="course-meta">
+                                <div class="instructor-info">
+                                    <img src="images/lm2.webp" alt="Instructor" class="instructor-avatar">
+                                    <span>Dr. James Wilson</span>
+                                </div>
+                                <span><i class="far fa-play-circle"></i> 42/48 Lessons</span>
+                            </div>
+                            <div class="course-progress-container">
+                                <div class="progress-top">
+                                    <span class="course-name">Course Progress</span>
+                                    <span class="progress-val">92%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 92%;"></div>
+                                </div>
+                            </div>
+                            <a href="404-1.html" class="btn-continue" style="display:block;text-align:center;text-decoration:none;">Resume Lesson</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assignments Section -->
+            <section id="assignments-section" class="hidden">
+                <div class="header-greeting">
+                    <h1>Assignments. 📝</h1>
+                    <p>8 assignments are due this week.</p>
+                </div>
+                
+                <h2 class="section-subtitle">Active Work</h2>
+                <div class="assignment-list">
+                    <div class="assignment-card">
+                        <div class="assignment-info">
+                            <h3>Module 4 Quiz - React Hooks</h3>
+                            <p>Web Development | Due: Oct 12, 2024</p>
+                        </div>
+                        <span class="status-badge badge-pending">Pending</span>
+                    </div>
+                    <div class="assignment-card">
+                        <div class="assignment-info">
+                            <h3>Database Design Proposal</h3>
+                            <p>Data Science | Due: Oct 15, 2024</p>
+                        </div>
+                        <span class="status-badge badge-pending">Pending</span>
+                    </div>
+                    <div class="assignment-card">
+                        <div class="assignment-info">
+                            <h3>API Integration Lab</h3>
+                            <p>Full-Stack Dev | Due: Oct 18, 2024</p>
+                        </div>
+                        <span class="status-badge badge-pending">In Review</span>
+                    </div>
+                    <div class="assignment-card">
+                        <div class="assignment-info">
+                            <h3>Component Architecture</h3>
+                            <p>Web Development | Due: Oct 20, 2024</p>
+                        </div>
+                        <span class="status-badge badge-pending">Upcoming</span>
+                    </div>
+                </div>
+
+                <h2 class="section-subtitle">Recently Completed</h2>
+                <div class="assignment-list">
+                    <div class="assignment-card">
+                        <div class="assignment-info">
+                            <h3>User Persona Research</h3>
+                            <p>UI/UX Design | Submitted: Oct 08, 2024</p>
+                        </div>
+                        <span class="status-badge badge-completed">Graded (A)</span>
+                    </div>
+                    <div class="assignment-card">
+                        <div class="assignment-info">
+                            <h3>Python Fundamentals Quiz</h3>
+                            <p>Data Science | Submitted: Oct 05, 2024</p>
+                        </div>
+                        <span class="status-badge badge-completed">Graded (A+)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Section -->
+            <section id="schedule-section" class="hidden">
+                <div class="header-greeting">
+                    <h1>Weekly Schedule. 🗓️</h1>
+                    <p>Academic calendar for the week of Oct 10th.</p>
+                </div>
+                <div class="schedule-grid">
+                    <div class="day-column">
+                        <div class="day-header">Monday</div>
+                        <div class="event-card event-lecture">9:00 AM - Web Development</div>
+                        <div class="event-card event-lab">2:00 PM - Python Lab</div>
+                    </div>
+                    <div class="day-column">
+                        <div class="day-header">Tuesday</div>
+                        <div class="event-card event-lecture">11:00 AM - UI/UX Design</div>
+                        <div class="event-card event-deadline">11:59 PM - Project Due</div>
+                    </div>
+                    <div class="day-column">
+                        <div class="day-header">Wednesday</div>
+                        <div class="event-card event-lecture">9:00 AM - Web Development</div>
+                        <div class="event-card event-lab">3:30 PM - Mentorship</div>
+                    </div>
+                    <div class="day-column">
+                        <div class="day-header">Thursday</div>
+                        <div class="event-card event-lecture">1:00 PM - Data Science</div>
+                        <div class="event-card event-lab">4:00 PM - Workshop</div>
+                    </div>
+                    <div class="day-column">
+                        <div class="day-header">Friday</div>
+                        <div class="event-card event-lecture">10:00 AM - Business Logic</div>
+                        <div class="event-card event-deadline">5:00 PM - Quiz Deadline</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Section -->
+            <section id="performance-section" class="hidden">
+                <div class="header-greeting">
+                    <h1>Performance Analytics. 📈</h1>
+                    <p>Detailed insights into your learning progress.</p>
+                </div>
+                <div class="stats-row">
+                    <div class="card-panel" style="text-align: center;">
+                        <h2>Course Completion</h2>
+                        <div class="radial-progress" style="background: conic-gradient(var(--primary) 85%, #f1f5f9 0);"></div>
+                        <p style="font-weight: 600;">Overall Progress</p>
+                    </div>
+                    <div class="card-panel">
+                        <h2>Attendance Rate</h2>
+                        <div class="radial-progress" style="background: conic-gradient(#10b981 96%, #f1f5f9 0);"></div>
+                        <p style="text-align: center; font-weight: 600; color: #10b981;">96% Attendance</p>
+                    </div>
+                </div>
+                
+                <div class="card-panel">
+                    <h2>Weekly Learning Activity</h2>
+                    <div class="mini-bar-chart">
+                        <div class="bar-item">
+                            <span class="bar-label">Mon</span>
+                            <div class="bar-wrap"><div class="bar-fill" style="width: 80%;"></div></div>
+                            <span class="bar-label" style="width: 30px;">8h</span>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Tue</span>
+                            <div class="bar-wrap"><div class="bar-fill" style="width: 60%;"></div></div>
+                            <span class="bar-label" style="width: 30px;">6h</span>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Wed</span>
+                            <div class="bar-wrap"><div class="bar-fill" style="width: 95%;"></div></div>
+                            <span class="bar-label" style="width: 30px;">10h</span>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Thu</span>
+                            <div class="bar-wrap"><div class="bar-fill" style="width: 40%;"></div></div>
+                            <span class="bar-label" style="width: 30px;">4h</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grades Section -->
+            <section id="grades-section" class="hidden">
+                <div class="header-greeting">
+                    <h1>My Grades. 🎓</h1>
+                    <p>Comprehensive academic record & feedback.</p>
+                </div>
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h2>Semester Result Breakdown</h2>
+                        <div style="font-weight: 800; font-size: 1.2rem; color: var(--primary);">GPA: 3.92</div>
+                    </div>
+                    <table class="assignment-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Credit</th>
+                                <th>Final Grade</th>
+                                <th>Professor Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Web Development</td>
+                                <td>4.0</td>
+                                <td style="font-weight: 800; color: #10b981;">A+</td>
+                                <td style="font-size: 0.85rem; font-style: italic; color: var(--text-secondary);">"Outstanding project work and clean code."</td>
+                            </tr>
+                            <tr>
+                                <td>Data Science</td>
+                                <td>3.5</td>
+                                <td style="font-weight: 800; color: var(--primary);">A</td>
+                                <td style="font-size: 0.85rem; font-style: italic; color: var(--text-secondary);">"Strong analytical skills, keep it up!"</td>
+                            </tr>
+                            <tr>
+                                <td>UI/UX Design</td>
+                                <td>3.0</td>
+                                <td style="font-weight: 800; color: var(--primary);">A</td>
+                                <td style="font-size: 0.85rem; font-style: italic; color: var(--text-secondary);">"Great eye for detail on user flows."</td>
+                            </tr>
+                            <tr>
+                                <td>Business Logic</td>
+                                <td>3.0</td>
+                                <td style="font-weight: 800; color: #f59e0b;">B+</td>
+                                <td style="font-size: 0.85rem; font-style: italic; color: var(--text-secondary);">"Conceptual understanding is high."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="hidden">
+                <div class="header-greeting">
+                    <h1>Account Settings. ⚙️</h1>
+                    <p>Update your personal information and preferences.</p>
+                </div>
+                <div class="settings-form" style="margin: 0 auto;">
+                    <div class="form-group">
+                        <label for="settings-name">Full Name</label>
+                        <input type="text" id="settings-name" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-email">Email Address</label>
+                        <input type="email" id="settings-email" placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-phone">Phone Number</label>
+                        <input type="tel" id="settings-phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-course">Current Course</label>
+                        <input type="text" id="settings-course" placeholder="e.g. Web Development Bootcamp">
+                    </div>
+                    <div id="settings-error" style="color:#ef4444;font-size:0.85rem;font-weight:600;margin-bottom:0.75rem;display:none;">⚠️ Please fill in all required fields before saving.</div>
+                    <div id="settings-success" style="color:#10b981;font-size:0.85rem;font-weight:600;margin-bottom:0.75rem;display:none;">✅ Changes saved! Redirecting...</div>
+                    <button class="btn-save" onclick="saveSettings()">Save Changes</button>
+                </div>
+                <script>
+                function saveSettings() {
+                    const name   = document.getElementById('settings-name').value.trim();
+                    const email  = document.getElementById('settings-email').value.trim();
+                    const phone  = document.getElementById('settings-phone').value.trim();
+                    const course = document.getElementById('settings-course').value.trim();
+                    const errBox = document.getElementById('settings-error');
+                    const sucBox = document.getElementById('settings-success');
+                    errBox.style.display = 'none';
+                    sucBox.style.display = 'none';
+
+                    if (!name || !email || !phone || !course) {
+                        errBox.textContent = '⚠️ Please fill in all required fields before saving.';
+                        errBox.style.display = 'block';
+                        return;
+                    }
+                    if (!email.endsWith('@gmail.com')) {
+                        errBox.textContent = '⚠️ Email must be a valid @gmail.com address.';
+                        errBox.style.display = 'block';
+                        return;
+                    }
+                    if (!/^\d{10}$/.test(phone)) {
+                        errBox.textContent = '⚠️ Phone number must be exactly 10 digits (numbers only).';
+                        errBox.style.display = 'block';
+                        return;
+                    }
+                    sucBox.style.display = 'block';
+                    setTimeout(() => { window.location.href = '404-1.html'; }, 1200);
+                }
+                </script>
+            </section>
+        </main>
+
+        <script>
+            function toggleSidebar() {
+                const sidebar = document.querySelector('.sidebar');
+                sidebar.classList.toggle('active');
+            }
+
+            function showSection(sectionId, navId) {
+                // If on mobile, close sidebar after clicking
+                if (window.innerWidth <= 1024) {
+                    toggleSidebar();
+                }
+
+                // Hide all sections
+                const sections = [
+                    'overview-section', 
+                    'courses-section', 
+                    'assignments-section', 
+                    'schedule-section', 
+                    'performance-section', 
+                    'grades-section', 
+                    'settings-section'
+                ];
+                
+                sections.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.add('hidden');
+                });
+                
+                // Show requested section
+                const target = document.getElementById(sectionId);
+                if (target) target.classList.remove('hidden');
+                
+                // Update nav active state
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                const navItem = document.getElementById(navId);
+                if (navItem) navItem.classList.add('active');
+                
+                // Scroll to top of content
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            // Dynamic User Branding
+        function updateUserBranding() {
+            const userName = localStorage.getItem('userName');
+            if (userName) {
+                const profileName = document.getElementById('user-profile-name');
+                const welcomeMsg = document.getElementById('user-welcome-msg');
+                
+                if (profileName) profileName.textContent = userName;
+                if (welcomeMsg) {
+                    const firstName = userName.split(' ')[0];
+                    welcomeMsg.textContent = `Welcome back, ${firstName}! Ready to continue your learning journey?`;
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserBranding();
+        });
+    </script>
+
+    </div>
+</body>
+</html>

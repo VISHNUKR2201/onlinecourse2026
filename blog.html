@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn Blog | Learning Insights & Career Tips</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4caf50;
+            --secondary-color: #2e7d32;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --bg-light: #f9f9f9;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Blog Grid */
+        .blog-container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .blog-img-wrap {
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .blog-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover .blog-img-wrap img {
+            transform: scale(1.1);
+        }
+
+        .blog-content {
+            padding: 2rem;
+        }
+
+        .blog-category {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .blog-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            color: var(--text-dark);
+        }
+
+        .blog-excerpt {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .meta-item i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 4rem;
+        }
+
+        .page-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .page-btn.active, .page-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container nav-content">
+            <div class="nav-left">
+                <a href="index.html" class="logo"><img src="assets/logo%20black%20(1).webp" alt="Logo" style="filter: brightness(0) invert(1);"></a>
+            </div>
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="Courses.html">Courses</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="nav-auth">
+                    <a href="login.html" class="nav-login-btn">
+                        <i class="fas fa-user-circle"></i> Login / Signup
+                    </a>
+                </div>
+                <div class="nav-right-icons">
+                    <div class="cart-wrapper">
+                        <a href="#" class="cart-icon" id="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge" id="cart-badge">0</span>
+                        </a>
+                        <!-- Mini Cart Dropdown -->
+                        <div class="mini-cart" id="mini-cart">
+                            <button class="cart-close" id="cart-close">&times;</button>
+                            <div class="cart-items" id="cart-items">
+                                <!-- Items will be dynamically added here -->
+                                <div class="empty-cart-msg">Your cart is empty</div>
+                            </div>
+                            <div class="cart-footer">
+                                <div class="subtotal">
+                                    <span>Subtotal:</span>
+                                    <span id="cart-subtotal">$0.00</span>
+                                </div>
+                                <div class="cart-actions">
+                                    <button class="btn btn-view-cart">View Cart</button>
+                                    <button class="btn btn-checkout">Checkout</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>EduLearn Blog</h1>
+            <p>Stay updated with the latest trends in education, career advice, and skill development tips from industry experts.</p>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <div class="blog-container">
+        <div class="section-header">
+            <span class="section-tag">LATEST ARTICLES</span>
+            <h2>Our Recent Insights</h2>
+        </div>
+
+        <div class="blog-grid">
+            <!-- Article 1 -->
+            <article class="blog-card">
+                <div class="blog-img-wrap">
+                    <img src="img/blog1.webp" alt="Blog Post">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">CAREER</span>
+                    <h3 class="blog-title">Top 10 In-Demand Skills for 2024 and How to Learn Them</h3>
+                    <p class="blog-excerpt">Discover the most sought-after skills in today's job market and practical ways to acquire them quickly...</p>
+                    <div class="blog-meta">
+                        <span class="meta-item"><i class="far fa-calendar-alt"></i> Mar 15, 2024</span>
+                        <span class="meta-item"><i class="far fa-comments"></i> 12 Comments</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="blog-card">
+                <div class="blog-img-wrap">
+                    <img src="img/blog2.webp" alt="Blog Post">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">ONLINE LEARNING</span>
+                    <h3 class="blog-title">Effective Study Strategies for Online Learners</h3>
+                    <p class="blog-excerpt">Master the art of online learning with proven techniques for time management and information retention...</p>
+                    <div class="blog-meta">
+                        <span class="meta-item"><i class="far fa-calendar-alt"></i> Mar 12, 2024</span>
+                        <span class="meta-item"><i class="far fa-comments"></i> 8 Comments</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="blog-card">
+                <div class="blog-img-wrap">
+                    <img src="img/blog3.webp" alt="Blog Post">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">DEVELOPMENT</span>
+                    <h3 class="blog-title">The Future of AI in Modern Education Systems</h3>
+                    <p class="blog-excerpt">Exploring how artificial intelligence is transforming the classroom experience and personalized learning...</p>
+                    <div class="blog-meta">
+                        <span class="meta-item"><i class="far fa-calendar-alt"></i> Mar 10, 2024</span>
+                        <span class="meta-item"><i class="far fa-comments"></i> 24 Comments</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+
+    </div>
+
+    <!-- Standardized Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html" class="footer-logo-link">
+                    <img src="assets/logo%20black%20(1).webp" alt="Logo" class="footer-logo">
+                </a>
+                <p>EduLearn is your premier destination for online learning. We empower students worldwide with high-quality education and innovative, industry-relevant learning experiences.</p>
+                <div class="footer-social">
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="404-1.html" class="social-icon"><i class="far fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="404-1.html">Technology</a>
+                <a href="404-1.html">Business</a>
+                <a href="404-1.html">Arts & Design</a>
+                <a href="404-1.html">Science</a>
+                <a href="404-1.html">Development</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> info@edulearn.com</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-map-marker-alt"></i> aiswrya compelex, avinashi road, coimbatore</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</p>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 stacklyeducation. All rights reserved. | <a href="404-1.html">Privacy Policy</a> | <a href="404-1.html">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <div class="mobile-sidebar" id="mobile-sidebar">
+        <button class="close-sidebar" id="close-sidebar">&times;</button>
+        <div class="mobile-sidebar-logo">
+            <img src="assets/logo%20black%20(1).webp" alt="Stackly Logo" class="sidebar-logo-img">
+        </div>
+        <nav class="mobile-nav-list">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="Courses.html">Courses</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="login.html" class="nav-login-btn mobile-nav-login"><i class="fas fa-user-circle"></i> Login / Signup</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
